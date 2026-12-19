@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | UnderwritePro – Insurance Underwriting System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-hero">
+      <div>
+        <div class="auth-hero-brand">
+          <img src="assets/icons/logo.svg" alt="UnderwritePro logo" width="40" height="40" />
+          <div>Underwrite<span>Pro</span></div>
+        </div>
+      </div>
+
+      <div class="auth-hero-content">
+        <h1>Onboard to the Underwriting Desk</h1>
+        <p>
+          Create your underwriter profile with your Employee ID and department assignment to start evaluating risk profiles, reviewing documents, and issuing policies.
+        </p>
+        <ul class="auth-feature-list">
+          <li>
+            <span class="auth-feature-icon">&#10003;</span>
+            <span>Role-based profile display across decisions, timelines &amp; notes</span>
+          </li>
+          <li>
+            <span class="auth-feature-icon">&#10003;</span>
+            <span>Instant access to 18+ realistic preloaded underwriting cases</span>
+          </li>
+          <li>
+            <span class="auth-feature-icon">&#10003;</span>
+            <span>Exportable PDF &amp; CSV reports generated directly from live state</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-disclaimer">
+        <strong>Educational Demonstration Notice:</strong> Registration is simulated client-side with <code>localStorage</code> for this internship demonstration. Real insurance platforms require secure backend identity verification and role access control.
+      </div>
+    </aside>
+
+    <main class="auth-form-panel">
+      <div class="auth-card" style="max-width:520px;">
+        <div class="auth-card-header">
+          <div class="flex-between mb-2">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="assets/icons/logo.svg" alt="UnderwritePro" width="32" height="32" />
+              <strong style="font-size:1.1rem;color:var(--text-primary);">Underwrite<span class="text-cyan">Pro</span></strong>
+            </div>
+            <span class="badge badge-cyan">New Staff Profile</span>
+          </div>
+          <h2>Create an account</h2>
+          <p>Register your underwriter credentials to access UnderwritePro.</p>
+        </div>
+
+        <div id="registerAlert" class="form-alert" role="alert"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label" for="regFullName">Full Name <span class="required-star">*</span></label>
+              <input type="text" id="regFullName" class="form-control" placeholder="e.g., Jordan Vance" required />
+              <span class="form-error" id="regFullNameError"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="regEmail">Email Address <span class="required-star">*</span></label>
+              <input type="email" id="regEmail" class="form-control" placeholder="jordan.vance@underwritepro.demo" required />
+              <span class="form-error" id="regEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regEmployeeId">Employee ID <span class="required-star">*</span></label>
+              <input type="text" id="regEmployeeId" class="form-control" placeholder="EMP-410" required />
+              <span class="form-error" id="regEmployeeIdError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regDepartment">Department <span class="required-star">*</span></label>
+              <select id="regDepartment" class="form-control" required>
+                <option value="">Select department...</option>
+                <option value="Life &amp; Health Underwriting">Life &amp; Health Underwriting</option>
+                <option value="Property &amp; Casualty">Property &amp; Casualty</option>
+                <option value="Motor &amp; Fleet Risk">Motor &amp; Fleet Risk</option>
+                <option value="Travel &amp; Specialty Lines">Travel &amp; Specialty Lines</option>
+                <option value="Senior Risk Review">Senior Risk Review</option>
+              </select>
+              <span class="form-error" id="regDepartmentError"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="regRole">Role <span class="required-star">*</span></label>
+              <select id="regRole" class="form-control" required>
+                <option value="">Select role...</option>
+                <option value="Underwriter">Underwriter</option>
+                <option value="Senior Underwriter">Senior Underwriter</option>
+                <option value="Underwriting Manager">Underwriting Manager</option>
+                <option value="Risk Analyst">Risk Analyst</option>
+              </select>
+              <span class="form-error" id="regRoleError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password <span class="required-star">*</span></label>
+              <div class="input-group">
+                <input type="password" id="regPassword" class="form-control" placeholder="Min 8 chars, A-z, 0-9" required />
+                <button type="button" class="input-group-btn" id="toggleRegPass" data-toggle-password="regPassword" aria-label="Show password"></button>
+              </div>
+              <span class="form-error" id="regPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="regConfirmPassword">Confirm Password <span class="required-star">*</span></label>
+              <div class="input-group">
+                <input type="password" id="regConfirmPassword" class="form-control" placeholder="Re-enter password" required />
+                <button type="button" class="input-group-btn" id="toggleRegConfirmPass" data-toggle-password="regConfirmPassword" aria-label="Show confirm password"></button>
+              </div>
+              <span class="form-error" id="regConfirmPasswordError"></span>
+            </div>
+          </div>
+
+          <p class="form-hint mt-2 mb-3">
+            Password requirement: at least 8 characters with uppercase, lowercase, and a numeric digit.
+          </p>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Register Underwriter Account</button>
+        </form>
+
+        <p class="mt-3 text-muted" style="text-align:center;font-size:0.88rem;">
+          Already have an account? <a href="login.html" class="fw-600">Sign in here</a>
+        </p>
+
+        <div class="notice-banner notice-info mt-3" style="margin-bottom:0;font-size:0.77rem;">
+          <span><strong>Simulated Auth:</strong> Account creation is browser-only for demo purposes and not production authentication.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.UIcons) {
+        const p1 = document.getElementById('toggleRegPass');
+        const p2 = document.getElementById('toggleRegConfirmPass');
+        if (p1) p1.innerHTML = window.UIcons.icon('eye', 17);
+        if (p2) p2.innerHTML = window.UIcons.icon('eye', 17);
+      }
+      window.AuthService.initRegisterPage();
+    });
+  </script>
+</body>
+</html>

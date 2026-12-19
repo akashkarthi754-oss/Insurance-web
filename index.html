@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UnderwritePro – Comprehensive Insurance Underwriting Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+
+  <!-- Optional CDN Libraries (graceful offline canvas/PDF fallback included) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Collapsible Left Navigation Sidebar -->
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand-logo" data-nav="dashboard">
+          <img src="assets/icons/logo.svg" alt="UnderwritePro logo" width="34" height="34" />
+          <div class="brand-text">Underwrite<span>Pro</span></div>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="collapseSidebarBtn" title="Collapse sidebar"
+          aria-label="Collapse sidebar"></button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="sidebar-section-title">Underwriting Core</div>
+        <button type="button" class="nav-item active" data-nav="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="applications">
+          <span class="nav-icon" data-icon="applications"></span>
+          <span class="nav-label">Applications</span>
+          <span class="nav-badge" id="navAppCountBadge">0</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="risk-assessment">
+          <span class="nav-icon" data-icon="risk"></span>
+          <span class="nav-label">Risk Assessment</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="guidelines">
+          <span class="nav-icon" data-icon="guidelines"></span>
+          <span class="nav-label">Underwriting Guidelines</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="decisions">
+          <span class="nav-icon" data-icon="decisions"></span>
+          <span class="nav-label">Decision Management</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="pricing">
+          <span class="nav-icon" data-icon="pricing"></span>
+          <span class="nav-label">Policy Pricing</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="policies">
+          <span class="nav-icon" data-icon="policies"></span>
+          <span class="nav-label">Policy Issuance</span>
+          <span class="nav-badge" id="navPolicyCountBadge">0</span>
+        </button>
+
+        <div class="sidebar-section-title">Operations &amp; Analytics</div>
+        <button type="button" class="nav-item" data-nav="documents">
+          <span class="nav-icon" data-icon="documents"></span>
+          <span class="nav-label">Document Management</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="reports">
+          <span class="nav-icon" data-icon="reports"></span>
+          <span class="nav-label">Reports</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label">Settings</span>
+        </button>
+
+        <button type="button" class="nav-item nav-logout" id="sidebarLogoutBtn">
+          <span class="nav-icon" data-icon="logout"></span>
+          <span class="nav-label">Logout</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-card">
+          <strong>Educational Demo Mode</strong>
+          Frontend-only prototype using browser <code>localStorage</code>. Illustrative rules &amp; rates.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu"></button>
+          <button type="button" class="desktop-expand-btn" id="expandSidebarBtn" title="Expand sidebar"
+            aria-label="Expand sidebar"></button>
+          <div class="page-heading">
+            <h1 id="topbarPageTitle">Underwriting Dashboard</h1>
+            <p id="topbarPageSubtitle">Real-time portfolio operations, risk analytics &amp; policy metrics</p>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="topbar-search">
+            <span class="topbar-search-icon" id="topbarSearchIcon"></span>
+            <input type="search" id="globalQuickSearch" placeholder="Quick search ID or applicant..."
+              aria-label="Quick search applications" />
+          </div>
+
+          <button type="button" class="icon-btn" id="themeToggleBtn" title="Toggle Dark / Light Mode"
+            aria-label="Toggle Dark Mode"></button>
+
+          <!-- Notifications Popover -->
+          <div class="notification-wrap">
+            <button type="button" class="icon-btn" id="notificationToggleBtn" title="Notifications"
+              aria-label="Notifications">
+              <span id="notificationBellIcon"></span>
+              <span class="notification-dot" id="notificationCountBadge" style="display:none;">0</span>
+            </button>
+
+            <div class="dropdown-popover" id="notificationPopover" role="region" aria-label="Notifications">
+              <div class="popover-header">
+                <h4>Underwriting Notifications</h4>
+                <button type="button" class="btn btn-ghost btn-sm" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <div class="popover-list" id="notificationPopoverList"></div>
+              <div class="popover-footer">
+                <span class="text-muted" style="font-size:0.75rem;">Click an alert to inspect application</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="closeNotificationsBtn">Close</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Profile Popover -->
+          <div class="profile-menu-wrap">
+            <button type="button" class="profile-trigger" id="profileMenuBtn" aria-label="User profile menu">
+              <span class="avatar-circle" id="topbarUserAvatar">SJ</span>
+              <div class="profile-meta">
+                <strong id="topbarUserName">Sarah Jenkins</strong>
+                <span id="topbarUserRole">Senior Underwriter</span>
+              </div>
+            </button>
+
+            <div class="dropdown-popover profile-popover" id="profilePopover">
+              <div class="popover-header" style="flex-direction:column;align-items:flex-start;gap:2px;">
+                <strong id="popoverUserName" style="font-size:0.9rem;">Sarah Jenkins</strong>
+                <span id="popoverUserEmail" class="text-muted"
+                  style="font-size:0.76rem;">sarah.jenkins@underwritepro.demo</span>
+                <span id="popoverUserDept" class="badge badge-cyan mt-1">Life &amp; Health</span>
+              </div>
+              <div style="padding:8px;">
+                <button type="button" class="btn btn-ghost" style="width:100%;justify-content:flex-start;"
+                  id="profileSettingsBtn">Account &amp; Settings</button>
+                <button type="button" class="btn btn-ghost text-danger" style="width:100%;justify-content:flex-start;"
+                  id="topbarLogoutBtn">Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Active View Area -->
+      <main class="main-content" id="mainViewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Global Reusable Detail / Form Modal -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+    <div class="modal-dialog" id="appModalDialog">
+      <div class="modal-header">
+        <h3 id="appModalTitle">Modal Title</h3>
+        <button type="button" class="modal-close" id="appModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="appModalBody"></div>
+      <div class="modal-footer" id="appModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <button type="button" class="modal-close" id="confirmModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage" style="font-size:0.92rem;color:var(--text-body);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirmModalCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmModalOk">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Modular Application Scripts -->
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/chartHelper.js"></script>
+  <script src="js/pdfExport.js"></script>
+  <script src="js/riskAssessment.js"></script>
+  <script src="js/guidelines.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/applications.js"></script>
+  <script src="js/decisions.js"></script>
+  <script src="js/policies.js"></script>
+  <script src="js/documents.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

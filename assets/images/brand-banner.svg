@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <defs>
+    <linearGradient id="brandShield" x1="6" y1="6" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 6L48 14V29C48 41.8 39.4 51.6 28 56C16.6 51.6 8 41.8 8 29V14L28 6Z" fill="url(#brandShield)"/>
+  <path d="M19.5 30.5L25.2 36.2L37.5 23.8" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="34" font-family="Inter, Segoe UI, Roboto, sans-serif" font-size="23" font-weight="700" fill="#0F172A">Underwrite<tspan fill="#0891B2">Pro</tspan></text>
+  <text x="63" y="49" font-family="Inter, Segoe UI, Roboto, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#64748B">INSURANCE UNDERWRITING SUITE</text>
+</svg>

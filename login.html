@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | UnderwritePro – Insurance Underwriting System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <!-- Brand & Overview Panel -->
+    <aside class="auth-hero">
+      <div>
+        <div class="auth-hero-brand">
+          <img src="assets/icons/logo.svg" alt="UnderwritePro logo" width="40" height="40" />
+          <div>Underwrite<span>Pro</span></div>
+        </div>
+      </div>
+
+      <div class="auth-hero-content">
+        <h1>Precision Underwriting &amp; Risk Intelligence</h1>
+        <p>
+          Evaluate insurance applications, run automated guideline compliance checks, calculate illustrative premiums, record formal decisions, and issue policies in one unified workspace.
+        </p>
+        <ul class="auth-feature-list">
+          <li>
+            <span class="auth-feature-icon">&#10003;</span>
+            <span>Weighted multi-factor risk scoring &amp; automated rule checks</span>
+          </li>
+          <li>
+            <span class="auth-feature-icon">&#10003;</span>
+            <span>Complete lifecycle tracking from application intake to policy PDF issuance</span>
+          </li>
+          <li>
+            <span class="auth-feature-icon">&#10003;</span>
+            <span>Real-time analytics, document vault &amp; chronological audit timelines</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="auth-disclaimer">
+        <strong>Educational Demonstration Notice:</strong> This frontend-only internship project simulates authentication using browser <code>localStorage</code>. It is not production-grade security and must be replaced with secure server-side authentication in a real insurance platform.
+      </div>
+    </aside>
+
+    <!-- Login Form Panel -->
+    <main class="auth-form-panel">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <div class="flex-between mb-2">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img src="assets/icons/logo.svg" alt="UnderwritePro" width="32" height="32" />
+              <strong style="font-size:1.1rem;color:var(--text-primary);">Underwrite<span class="text-cyan">Pro</span></strong>
+            </div>
+            <span class="badge badge-cyan">Underwriter Portal</span>
+          </div>
+          <h2>Sign in to your account</h2>
+          <p>Enter your underwriter credentials to access the management dashboard.</p>
+        </div>
+
+        <div class="demo-credentials-box">
+          <div>
+            <strong>Demo Underwriter:</strong><br />
+            <span class="font-mono">sarah.jenkins@underwritepro.demo</span> / <span class="font-mono">Underwrite@2026</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline" id="fillDemoBtn">Auto-Fill</button>
+        </div>
+
+        <div id="loginAlert" class="form-alert" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address <span class="required-star">*</span></label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="name@underwritepro.demo" autocomplete="email" required />
+            <span class="form-error" id="loginEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="required-star">*</span></label>
+            <div class="input-group">
+              <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="input-group-btn" id="toggleLoginPass" data-toggle-password="loginPassword" aria-label="Show password"></button>
+            </div>
+            <span class="form-error" id="loginPasswordError"></span>
+          </div>
+
+          <div class="flex-between mb-3">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" checked />
+              <span>Remember me</span>
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="forgotPasswordBtn">Forgot password?</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Sign In to Dashboard</button>
+        </form>
+
+        <p class="mt-3 text-muted" style="text-align:center;font-size:0.88rem;">
+          New underwriter on the team? <a href="register.html" class="fw-600">Create an account</a>
+        </p>
+
+        <div class="notice-banner notice-info mt-3" style="margin-bottom:0;font-size:0.77rem;">
+          <span><strong>Simulated Auth:</strong> Credentials are stored locally in your browser for educational demonstration only.</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-backdrop" id="forgotModal" role="dialog" aria-modal="true" aria-labelledby="forgotModalTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <h3 id="forgotModalTitle">Reset Password (Demo Simulation)</h3>
+        <button type="button" class="modal-close" id="closeForgotModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="forgotForm" novalidate>
+        <div class="modal-body">
+          <p class="text-muted mb-3" style="font-size:0.86rem;">
+            Enter your registered email address. In a live production system, a secure token link would be emailed by the server.
+          </p>
+          <div id="forgotAlert" class="form-alert"></div>
+          <div class="form-group">
+            <label class="form-label" for="forgotEmail">Registered Email</label>
+            <input type="email" id="forgotEmail" class="form-control" placeholder="sarah.jenkins@underwritepro.demo" required />
+            <span class="form-error" id="forgotEmailError"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="cancelForgotModal">Close</button>
+          <button type="submit" class="btn btn-primary">Send Reset Notice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleBtn = document.getElementById('toggleLoginPass');
+      if (toggleBtn && window.UIcons) toggleBtn.innerHTML = window.UIcons.icon('eye', 17);
+      window.AuthService.initLoginPage();
+    });
+  </script>
+</body>
+</html>
